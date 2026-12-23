@@ -230,3 +230,26 @@ nav ul {
     flex-direction: row;
   }
 }
+
+/* 15. 다크 모드 */
+[data-theme="dark"] {
+  --color-bg: #111827;
+  --color-surface: #1f2937;
+  --color-text: #f3f4f6;
+}
+
+.logo {
+  margin-right: auto;
+}
+
+.theme-toggle {
+  margin-top: 0;
+  background-color: transparent;
+  font-size: 1.25rem;
+}
+
+input,
+textarea {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}

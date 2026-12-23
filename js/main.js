@@ -13,3 +13,24 @@ navLinks.forEach((link) => {
     nav.classList.remove('active');
   });
 });
+
+// 다크 모드
+const themeButton = document.querySelector('.theme-toggle');
+
+// 상태: 저장된 값이 있으면 그걸 쓰고, 없으면 light
+let theme = localStorage.getItem('theme') || 'light';
+
+// 화면 업데이트: 상태대로 보여주기
+const renderTheme = () => {
+  document.documentElement.setAttribute('data-theme', theme);
+  themeButton.textContent = theme === 'dark' ? '☀️' : '🌙';
+};
+
+// 이벤트: 클릭하면 상태를 바꾸고 저장한 뒤 다시 그리기
+themeButton.addEventListener('click', () => {
+  theme = theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('theme', theme);
+  renderTheme();
+});
+
+renderTheme(); // 처음 열렸을 때 한 번 실행
