@@ -8,7 +8,7 @@
 ## 사용 기술
 
 - HTML, CSS, JavaScript (외부 라이브러리 없음)
-- GitHub REST API
+- GitHub REST API, Formspree
 - GitHub Pages
 - VS Code, Live Server
 
@@ -17,7 +17,7 @@
 - 반응형 레이아웃 (768px, 1024px)
 - 햄버거 메뉴, 다크 모드 (localStorage 저장)
 - 부드러운 스크롤, 맨 위로 버튼, 스크롤 애니메이션
-- 문의 폼 유효성 검사 (실제 메일 전송은 하지 않음)
+- 문의 폼 유효성 검사 (Formspree로 실제 메일 전송)
 - GitHub 저장소 목록 표시 (로딩, 성공, 에러, 빈 상태)
 
 ## 기준값
