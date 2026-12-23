@@ -253,3 +253,45 @@ textarea {
   background-color: var(--color-bg);
   color: var(--color-text);
 }
+
+/* 16. 스크롤 기능 */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--color-bg);
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+header.scrolled {
+  background-color: var(--color-surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.top-button {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 20;
+  visibility: hidden;
+}
+
+.top-button.show {
+  visibility: visible;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}

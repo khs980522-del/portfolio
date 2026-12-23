@@ -34,3 +34,33 @@ themeButton.addEventListener('click', () => {
 });
 
 renderTheme(); // 처음 열렸을 때 한 번 실행
+
+// 스크롤: 상단 메뉴 색, 맨 위로 버튼
+const header = document.querySelector('header');
+const topButton = document.querySelector('.top-button');
+
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY >= 60);
+  topButton.classList.toggle('show', window.scrollY >= 300);
+});
+
+topButton.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// 스크롤 애니메이션
+const sections = document.querySelectorAll('section:not(#hero)');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+
+sections.forEach((section) => {
+  section.classList.add('reveal');
+  observer.observe(section);
+});
