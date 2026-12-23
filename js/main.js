@@ -118,3 +118,65 @@ form.addEventListener('input', (event) => {
   errors[name] = validate(getValues())[name];
   renderErrors();
 });
+
+// GitHub 프로젝트
+const USERNAME = 'khs980522-del';
+const projectList = document.querySelector('#project-list');
+
+// 상태: loading / success / error
+let projects = { status: 'loading', repos: [] };
+
+// 저장소 하나를 카드 하나로
+const createCard = ({ name, description, language, stargazers_count, html_url }) => `
+  <article class="card">
+    <h3>${name}</h3>
+    <p>${description}</p>
+    <p>${language || '기타'} · ⭐ ${stargazers_count}</p>
+    <a href="${html_url}">GitHub에서 보기</a>
+  </article>
+`;
+
+// 화면 업데이트: 상태대로 보여주기
+const renderProjects = () => {
+  const { status, repos } = projects;
+
+  if (status === 'loading') {
+    projectList.innerHTML = '<p class="status">로딩 중...</p>';
+  } else if (status === 'error') {
+    projectList.innerHTML = `
+      <div class="status">
+        <p>프로젝트를 불러올 수 없습니다</p>
+        <button type="button" class="retry-button">다시 시도</button>
+      </div>
+    `;
+    document.querySelector('.retry-button').addEventListener('click', loadProjects);
+  } else if (repos.length === 0) {
+    projectList.innerHTML = '<p class="status">표시할 프로젝트가 없습니다</p>';
+  } else {
+    projectList.innerHTML = repos.map(createCard).join('');
+  }
+};
+
+// API 요청하기
+const loadProjects = async () => {
+  projects = { status: 'loading', repos: [] };
+  renderProjects();
+
+  try {
+    const response = await fetch(`https://api.github.com/users/${USERNAME}/repos`);
+    if (!response.ok) throw new Error(`요청 실패: ${response.status}`);
+
+    const data = await response.json();
+    // 설명이 있는 저장소만 남기기
+    const repos = data.filter((repo) => repo.description);
+    projects = { status: 'success', repos };
+  } catch (error) {
+    console.error(error);
+    projects = { status: 'error', repos: [] };
+  }
+
+  renderProjects();
+};
+
+loadProjects();
+

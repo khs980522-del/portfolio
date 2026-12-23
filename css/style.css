@@ -316,3 +316,13 @@ header.scrolled {
   margin-top: var(--space-md);
   color: var(--color-success);
 }
+
+/* 18. 프로젝트 카드 */
+.card a {
+  color: var(--color-primary);
+}
+
+.status {
+  grid-column: 1 / -1;
+  text-align: center;
+}
