@@ -1,0 +1,128 @@
+/* 1. 변수: 자주 쓰는 값에 이름 붙이기 */
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f3f6fb;
+  --color-text: #1f2937;
+  --color-primary: tomato;
+  --font-base: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 48px;
+}
+
+/* 2. 브라우저 기본 여백 없애기 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 3. 페이지 전체 */
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-base);
+  line-height: 1.6;
+}
+
+/* 4. 각 구역 */
+section {
+  padding: var(--space-lg) var(--space-md);
+}
+
+section:nth-child(even) {
+  background-color: var(--color-surface);
+}
+
+h2 {
+  color: var(--color-primary);
+  margin-bottom: var(--space-md);
+}
+
+/* 5. 상단 메뉴 */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md);
+}
+
+nav ul {
+  display: flex;
+  gap: var(--space-md);
+  list-style: none;
+}
+
+header a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+/* 6. 첫 화면 */
+#hero {
+  text-align: center;
+}
+
+/* 7. 버튼 */
+.btn,
+button {
+  display: inline-block;
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn:hover,
+button:hover {
+  opacity: 0.8;
+}
+
+/* 8. 기술 목록 */
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  list-style: none;
+}
+
+.skill-list li {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 999px;
+  background-color: var(--color-surface);
+}
+
+/* 9. 문의 폼 */
+.form-group {
+  margin-bottom: var(--space-md);
+}
+
+label {
+  display: block;
+  font-weight: bold;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: var(--space-sm);
+  border: 1px solid #9ca3af;
+  border-radius: 8px;
+  font: inherit;
+}
+
+footer {
+  padding: var(--space-md);
+  text-align: center;
+}
