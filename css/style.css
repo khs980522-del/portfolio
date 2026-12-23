@@ -295,3 +295,24 @@ header.scrolled {
   opacity: 1;
   transform: none;
 }
+
+/* 17. 폼 메시지 */
+:root {
+  --color-error: #dc2626;
+  --color-success: #15803d;
+}
+
+[data-theme="dark"] {
+  --color-error: #f87171;
+  --color-success: #4ade80;
+}
+
+.error {
+  color: var(--color-error);
+  font-size: 0.9rem;
+}
+
+#form-success {
+  margin-top: var(--space-md);
+  color: var(--color-success);
+}

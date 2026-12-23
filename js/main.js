@@ -64,3 +64,57 @@ sections.forEach((section) => {
   section.classList.add('reveal');
   observer.observe(section);
 });
+
+// 폼 검증
+const form = document.querySelector('#contact-form');
+const successMessage = document.querySelector('#form-success');
+const fields = ['name', 'email', 'message'];
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// 상태: 칸마다 어떤 에러가 있는지
+let errors = {};
+
+// 입력값 꺼내기
+const getValues = () => Object.fromEntries(new FormData(form));
+
+// 검사하기
+const validate = ({ name, email, message }) => {
+  const result = {};
+
+  if (!name.trim()) result.name = '이름을 입력해 주세요.';
+
+  if (!email.trim()) result.email = '이메일을 입력해 주세요.';
+  else if (!emailPattern.test(email.trim())) result.email = '이메일 형식이 올바르지 않습니다.';
+
+  if (!message.trim()) result.message = '메시지를 입력해 주세요.';
+
+  return result;
+};
+
+// 화면 업데이트
+const renderErrors = () => {
+  fields.forEach((field) => {
+    document.querySelector(`#${field}-error`).textContent = errors[field] || '';
+  });
+};
+
+// 이벤트 1: 보내기를 눌렀을 때
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  successMessage.textContent = '';
+  errors = validate(getValues());
+  renderErrors();
+
+  if (Object.keys(errors).length > 0) return;
+
+  successMessage.textContent = '입력이 확인되었습니다. 감사합니다!';
+  form.reset();
+});
+
+// 이벤트 2: 글자를 입력할 때마다 그 칸만 다시 검사
+form.addEventListener('input', (event) => {
+  const { name } = event.target;
+  successMessage.textContent = '';
+  errors[name] = validate(getValues())[name];
+  renderErrors();
+});
