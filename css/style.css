@@ -182,3 +182,51 @@ footer {
     padding-bottom: 96px;
   }
 }
+
+/* 14. 햄버거 메뉴 */
+header {
+  position: relative;
+}
+
+.menu-toggle {
+  margin-top: 0;
+  background-color: transparent;
+  color: var(--color-text);
+  font-size: 1.5rem;
+}
+
+nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+}
+
+nav.active {
+  display: block;
+}
+
+nav ul {
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  nav {
+    display: block;
+    position: static;
+    padding: 0;
+    background-color: transparent;
+  }
+
+  nav ul {
+    flex-direction: row;
+  }
+}
