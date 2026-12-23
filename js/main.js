@@ -98,17 +98,55 @@ const renderErrors = () => {
   });
 };
 
+// 폼 전송
+const FORM_URL = 'https://formspree.io/f/mjyrpakg';
+const submitButton = form.querySelector('button[type="submit"]');
+const sendMessages = {
+  idle: '',
+  sending: '보내는 중...',
+  success: '메시지를 보냈습니다. 감사합니다!',
+  error: '전송하지 못했습니다. 잠시 후 다시 시도해 주세요.',
+};
+
+// 상태: idle / sending / success / error
+let sendStatus = 'idle';
+
+// 화면 업데이트
+const renderSendStatus = () => {
+  successMessage.textContent = sendMessages[sendStatus];
+  successMessage.classList.toggle('fail', sendStatus === 'error');
+  submitButton.disabled = sendStatus === 'sending';
+};
+
 // 이벤트 1: 보내기를 눌렀을 때
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
-  successMessage.textContent = '';
   errors = validate(getValues());
+  sendStatus = 'idle';
   renderErrors();
+  renderSendStatus();
 
   if (Object.keys(errors).length > 0) return;
 
-  successMessage.textContent = '입력이 확인되었습니다. 감사합니다!';
-  form.reset();
+  sendStatus = 'sending';
+  renderSendStatus();
+
+  try {
+    const response = await fetch(FORM_URL, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) throw new Error(`전송 실패: ${response.status}`);
+
+    sendStatus = 'success';
+    form.reset();
+  } catch (error) {
+    console.error(error);
+    sendStatus = 'error';
+  }
+
+  renderSendStatus();
 });
 
 // 이벤트 2: 글자를 입력할 때마다 그 칸만 다시 검사

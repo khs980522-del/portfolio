@@ -326,3 +326,13 @@ header.scrolled {
   grid-column: 1 / -1;
   text-align: center;
 }
+
+/* 19. 폼 전송 상태 */
+#form-success.fail {
+  color: var(--color-error);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
