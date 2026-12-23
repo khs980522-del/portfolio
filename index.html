@@ -23,23 +23,56 @@
   <main>
     <section id="hero">
       <h1>안녕하세요, 김호성입니다.</h1>
+      <p>경영학을 전공하며 AI와 개발을 배우고 있습니다.</p>
+      <a href="#projects">프로젝트 보기</a>
+      <a href="#contact">연락하기</a>
     </section>
     <section id="about">
       <h2>About</h2>
+      <img src="images/profile.jpg" alt="김호성 프로필 사진" width="200">
+      <p>경남대학교에서 경영학을 공부하고 있습니다. 코디세이 과정에서 Python과 Git을 익히며 퀴즈 게임과 Mini NPU 시뮬레이터를 만들었습니다.</p>
     </section>
     <section id="skills">
       <h2>Skills</h2>
+      <ul>
+        <li>Python</li>
+        <li>Git / GitHub</li>
+        <li>Docker</li>
+        <li>HTML / CSS / JavaScript (학습 중)</li>
+      </ul>
     </section>
     <section id="projects">
       <h2>Projects</h2>
     </section>
     <section id="contact">
       <h2>Contact</h2>
+      <form id="contact-form" novalidate>
+        <div class="form-group">
+          <label for="name">이름</label>
+          <input type="text" id="name" name="name">
+          <p class="error" id="name-error"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="email">이메일</label>
+          <input type="email" id="email" name="email">
+          <p class="error" id="email-error"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="message">메시지</label>
+          <textarea id="message" name="message" rows="5"></textarea>
+          <p class="error" id="message-error"></p>
+        </div>
+
+        <button type="submit">보내기</button>
+        <p id="form-success"></p>
+      </form>
     </section>
   </main>
 
   <footer>
     <p>&copy; 2026 김호성</p>
-  </footer>
+    <a href="https://github.com/khs980522-del">GitHub</a>  </footer>
 </body>
 </html>
